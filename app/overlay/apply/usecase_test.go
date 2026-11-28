@@ -9,12 +9,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/overlay/apply"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/overlay_mock"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/repository_mock"
-	"github.com/kyoh86/gogh/v4/core/workspace_mock"
+	testtarget "github.com/kyoh86/gogh/v5/app/overlay/apply"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/overlay_mock"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/repository_mock"
+	"github.com/kyoh86/gogh/v5/core/workspace_mock"
 	"go.uber.org/mock/gomock"
 )
 

@@ -7,9 +7,9 @@ import (
 
 	"github.com/apex/log"
 	yaml "github.com/goccy/go-yaml"
-	"github.com/kyoh86/gogh/v4/core/auth"
-	"github.com/kyoh86/gogh/v4/core/store"
-	"github.com/kyoh86/gogh/v4/typ"
+	"github.com/kyoh86/gogh/v5/core/auth"
+	"github.com/kyoh86/gogh/v5/core/store"
+	"github.com/kyoh86/gogh/v5/typ"
 	"golang.org/x/oauth2"
 )
 

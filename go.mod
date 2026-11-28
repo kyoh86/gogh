@@ -1,4 +1,4 @@
-module github.com/kyoh86/gogh/v4
+module github.com/kyoh86/gogh/v5
 
 go 1.25.5
 

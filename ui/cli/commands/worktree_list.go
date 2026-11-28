@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/app/service"
-	worktreeapp "github.com/kyoh86/gogh/v4/app/worktree"
-	"github.com/kyoh86/gogh/v4/ui/cli/flags"
+	"github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/app/service"
+	worktreeapp "github.com/kyoh86/gogh/v5/app/worktree"
+	"github.com/kyoh86/gogh/v5/ui/cli/flags"
 	"github.com/spf13/cobra"
 )
 

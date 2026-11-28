@@ -6,7 +6,7 @@ import (
 	"iter"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/core/git"
+	"github.com/kyoh86/gogh/v5/core/git"
 )
 
 func TestGitServiceErrors(t *testing.T) {

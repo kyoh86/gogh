@@ -6,11 +6,11 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	testtarget "github.com/kyoh86/gogh/v4/app/hook/update"
-	"github.com/kyoh86/gogh/v4/core/hook"
-	"github.com/kyoh86/gogh/v4/core/hook_mock"
-	"github.com/kyoh86/gogh/v4/core/overlay_mock"
-	"github.com/kyoh86/gogh/v4/core/script_mock"
+	testtarget "github.com/kyoh86/gogh/v5/app/hook/update"
+	"github.com/kyoh86/gogh/v5/core/hook"
+	"github.com/kyoh86/gogh/v5/core/hook_mock"
+	"github.com/kyoh86/gogh/v5/core/overlay_mock"
+	"github.com/kyoh86/gogh/v5/core/script_mock"
 	"go.uber.org/mock/gomock"
 )
 

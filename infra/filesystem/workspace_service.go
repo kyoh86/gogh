@@ -7,8 +7,8 @@ import (
 	"strings"
 	"sync"
 
-	corefs "github.com/kyoh86/gogh/v4/core/fs"
-	"github.com/kyoh86/gogh/v4/core/workspace"
+	corefs "github.com/kyoh86/gogh/v5/core/fs"
+	"github.com/kyoh86/gogh/v5/core/workspace"
 )
 
 // WorkspaceService manages workspace roots stored in the filesystem

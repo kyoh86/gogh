@@ -11,11 +11,11 @@ import (
 	"strings"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/script/invoke"
-	"github.com/kyoh86/gogh/v4/app/script/run"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/script"
-	"github.com/kyoh86/gogh/v4/core/workspace"
+	testtarget "github.com/kyoh86/gogh/v5/app/script/invoke"
+	"github.com/kyoh86/gogh/v5/app/script/run"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/script"
+	"github.com/kyoh86/gogh/v5/core/workspace"
 )
 
 // Mock implementations

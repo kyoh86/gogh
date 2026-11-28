@@ -15,7 +15,7 @@ import (
 	iter "iter"
 	reflect "reflect"
 
-	script "github.com/kyoh86/gogh/v4/core/script"
+	script "github.com/kyoh86/gogh/v5/core/script"
 	gomock "go.uber.org/mock/gomock"
 )
 

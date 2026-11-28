@@ -5,7 +5,7 @@ import (
 	"runtime"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/infra/filesystem"
+	testtarget "github.com/kyoh86/gogh/v5/infra/filesystem"
 )
 
 func setHome(t *testing.T, home string) {

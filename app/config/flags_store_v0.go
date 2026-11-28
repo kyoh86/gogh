@@ -6,7 +6,7 @@ import (
 	"os"
 
 	yaml "github.com/goccy/go-yaml"
-	"github.com/kyoh86/gogh/v4/core/store"
+	"github.com/kyoh86/gogh/v5/core/store"
 )
 
 type FlagsStoreV0 struct{}

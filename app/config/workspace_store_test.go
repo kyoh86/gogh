@@ -7,11 +7,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/workspace"
-	"github.com/kyoh86/gogh/v4/core/workspace_mock"
-	"github.com/kyoh86/gogh/v4/infra/filesystem"
+	"github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/workspace"
+	"github.com/kyoh86/gogh/v5/core/workspace_mock"
+	"github.com/kyoh86/gogh/v5/infra/filesystem"
 	"github.com/pelletier/go-toml/v2"
 	"go.uber.org/mock/gomock"
 )

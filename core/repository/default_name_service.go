@@ -1,9 +1,9 @@
 package repository
 
 import (
-	"github.com/kyoh86/gogh/v4/core/gogh"
-	"github.com/kyoh86/gogh/v4/core/store"
-	"github.com/kyoh86/gogh/v4/typ"
+	"github.com/kyoh86/gogh/v5/core/gogh"
+	"github.com/kyoh86/gogh/v5/core/store"
+	"github.com/kyoh86/gogh/v5/typ"
 )
 
 // DefaultNameService provides access to default configuration settings

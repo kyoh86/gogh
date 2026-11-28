@@ -9,7 +9,7 @@ import (
 	"text/template"
 
 	"github.com/goccy/go-yaml"
-	"github.com/kyoh86/gogh/v4/app/service"
+	"github.com/kyoh86/gogh/v5/app/service"
 	"github.com/spf13/cobra"
 )
 

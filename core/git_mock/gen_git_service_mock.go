@@ -14,7 +14,7 @@ import (
 	iter "iter"
 	reflect "reflect"
 
-	git "github.com/kyoh86/gogh/v4/core/git"
+	git "github.com/kyoh86/gogh/v5/core/git"
 	gomock "go.uber.org/mock/gomock"
 )
 

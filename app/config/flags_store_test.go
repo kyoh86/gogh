@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/app/config"
+	"github.com/kyoh86/gogh/v5/app/config"
 )
 
 func TestFlagsStore_Source(t *testing.T) {

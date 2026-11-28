@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/workspace"
-	"github.com/kyoh86/gogh/v4/typ"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/workspace"
+	"github.com/kyoh86/gogh/v5/typ"
 )
 
 // LayoutService is a filesystem-based standard repository layout implementation

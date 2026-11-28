@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kyoh86/gogh/v4/app/cwd"
-	"github.com/kyoh86/gogh/v4/app/hook/invoke"
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/ui/cli/completion"
+	"github.com/kyoh86/gogh/v5/app/cwd"
+	"github.com/kyoh86/gogh/v5/app/hook/invoke"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/ui/cli/completion"
 	"github.com/spf13/cobra"
 )
 

@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/worktree"
-	testtarget "github.com/kyoh86/gogh/v4/infra/git"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/worktree"
+	testtarget "github.com/kyoh86/gogh/v5/infra/git"
 )
 
 func TestWorktreeServiceAddCreateBranchUsesExistingLocalBranch(t *testing.T) {

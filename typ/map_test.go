@@ -3,7 +3,7 @@ package typ_test
 import (
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/typ"
+	testtarget "github.com/kyoh86/gogh/v5/typ"
 )
 
 func TestMapSet(t *testing.T) {

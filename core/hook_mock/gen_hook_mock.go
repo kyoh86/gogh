@@ -13,8 +13,8 @@ import (
 	reflect "reflect"
 
 	uuid "github.com/google/uuid"
-	hook "github.com/kyoh86/gogh/v4/core/hook"
-	repository "github.com/kyoh86/gogh/v4/core/repository"
+	hook "github.com/kyoh86/gogh/v5/core/hook"
+	repository "github.com/kyoh86/gogh/v5/core/repository"
 	gomock "go.uber.org/mock/gomock"
 )
 

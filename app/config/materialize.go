@@ -8,9 +8,9 @@ import (
 	"os"
 	"path/filepath"
 
-	corefs "github.com/kyoh86/gogh/v4/core/fs"
-	"github.com/kyoh86/gogh/v4/core/gogh"
-	"github.com/kyoh86/gogh/v4/core/store"
+	corefs "github.com/kyoh86/gogh/v5/core/fs"
+	"github.com/kyoh86/gogh/v5/core/gogh"
+	"github.com/kyoh86/gogh/v5/core/store"
 )
 
 // AppContextPath returns the path to the app's configuration file.

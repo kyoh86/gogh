@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/kyoh86/gogh/v4/app/config"
+	"github.com/kyoh86/gogh/v5/app/config"
 )
 
 func TestScriptSourceStore_Source(t *testing.T) {

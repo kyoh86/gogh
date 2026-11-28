@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/workspace"
-	testtarget "github.com/kyoh86/gogh/v4/infra/filesystem"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/workspace"
+	testtarget "github.com/kyoh86/gogh/v5/infra/filesystem"
 )
 
 func TestLayoutServiceGetRoot(t *testing.T) {

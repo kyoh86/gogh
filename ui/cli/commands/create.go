@@ -7,13 +7,13 @@ import (
 
 	"github.com/apex/log"
 	"github.com/charmbracelet/huh"
-	"github.com/kyoh86/gogh/v4/app/clone/try"
-	"github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/app/create"
-	"github.com/kyoh86/gogh/v4/app/create/template"
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/ui/cli/flags"
-	"github.com/kyoh86/gogh/v4/ui/cli/view"
+	"github.com/kyoh86/gogh/v5/app/clone/try"
+	"github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/app/create"
+	"github.com/kyoh86/gogh/v5/app/create/template"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/ui/cli/flags"
+	"github.com/kyoh86/gogh/v5/ui/cli/view"
 	"github.com/spf13/cobra"
 )
 

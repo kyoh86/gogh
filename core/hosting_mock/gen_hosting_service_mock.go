@@ -15,9 +15,9 @@ import (
 	url "net/url"
 	reflect "reflect"
 
-	auth "github.com/kyoh86/gogh/v4/core/auth"
-	hosting "github.com/kyoh86/gogh/v4/core/hosting"
-	repository "github.com/kyoh86/gogh/v4/core/repository"
+	auth "github.com/kyoh86/gogh/v5/core/auth"
+	hosting "github.com/kyoh86/gogh/v5/core/hosting"
+	repository "github.com/kyoh86/gogh/v5/core/repository"
 	gomock "go.uber.org/mock/gomock"
 )
 

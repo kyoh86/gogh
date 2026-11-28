@@ -1,6 +1,6 @@
 package filesystem
 
-import "github.com/kyoh86/gogh/v4/core/workspace"
+import "github.com/kyoh86/gogh/v5/core/workspace"
 
 func cloneHostPathAliases(aliases workspace.HostPathAliases) workspace.HostPathAliases {
 	if len(aliases) == 0 {

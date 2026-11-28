@@ -12,7 +12,7 @@ package workspace_mock
 import (
 	reflect "reflect"
 
-	workspace "github.com/kyoh86/gogh/v4/core/workspace"
+	workspace "github.com/kyoh86/gogh/v5/core/workspace"
 	gomock "go.uber.org/mock/gomock"
 )
 

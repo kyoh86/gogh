@@ -3,7 +3,7 @@ package gogh_test
 import (
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/core/gogh"
+	testtarget "github.com/kyoh86/gogh/v5/core/gogh"
 )
 
 func TestConstants(t *testing.T) {

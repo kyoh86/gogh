@@ -9,8 +9,8 @@ import (
 	"runtime"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/core/store"
+	testtarget "github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/core/store"
 )
 
 func setHome(t *testing.T, home string) {

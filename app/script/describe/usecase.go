@@ -7,7 +7,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/kyoh86/gogh/v4/core/script"
+	"github.com/kyoh86/gogh/v5/core/script"
 )
 
 // Script represents the script type

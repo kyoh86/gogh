@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/auth/logout"
-	"github.com/kyoh86/gogh/v4/core/auth_mock"
+	testtarget "github.com/kyoh86/gogh/v5/app/auth/logout"
+	"github.com/kyoh86/gogh/v5/core/auth_mock"
 	"go.uber.org/mock/gomock"
 )
 

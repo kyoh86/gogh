@@ -3,7 +3,7 @@ package worktree
 import (
 	"path/filepath"
 
-	"github.com/kyoh86/gogh/v4/core/repository"
+	"github.com/kyoh86/gogh/v5/core/repository"
 )
 
 // DirectoryName is the repository-local directory that stores worktrees.

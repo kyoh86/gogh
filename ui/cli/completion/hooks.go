@@ -4,8 +4,8 @@ import (
 	"context"
 	"strings"
 
-	hooklist "github.com/kyoh86/gogh/v4/app/hook/list"
-	"github.com/kyoh86/gogh/v4/app/service"
+	hooklist "github.com/kyoh86/gogh/v5/app/hook/list"
+	"github.com/kyoh86/gogh/v5/app/service"
 	"github.com/spf13/cobra"
 )
 

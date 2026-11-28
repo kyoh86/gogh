@@ -4,9 +4,9 @@ import (
 	"context"
 	"os"
 
-	overlayedit "github.com/kyoh86/gogh/v4/app/overlay/edit"
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/ui/cli/completion"
+	overlayedit "github.com/kyoh86/gogh/v5/app/overlay/edit"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/ui/cli/completion"
 	"github.com/spf13/cobra"
 )
 

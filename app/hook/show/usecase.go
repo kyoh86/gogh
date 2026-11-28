@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/kyoh86/gogh/v4/app/hook/describe"
-	"github.com/kyoh86/gogh/v4/core/hook"
+	"github.com/kyoh86/gogh/v5/app/hook/describe"
+	"github.com/kyoh86/gogh/v5/core/hook"
 )
 
 // Usecase for running hook hooks

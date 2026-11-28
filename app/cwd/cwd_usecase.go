@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/workspace"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/workspace"
 )
 
 // Usecase defines the use case for listing repository locations

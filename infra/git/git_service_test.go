@@ -13,8 +13,8 @@ import (
 
 	git "github.com/go-git/go-git/v5"
 	"github.com/go-git/go-git/v5/config"
-	coregit "github.com/kyoh86/gogh/v4/core/git"
-	testtarget "github.com/kyoh86/gogh/v4/infra/git"
+	coregit "github.com/kyoh86/gogh/v5/core/git"
+	testtarget "github.com/kyoh86/gogh/v5/infra/git"
 )
 
 func pathToFileURL(path string) string {

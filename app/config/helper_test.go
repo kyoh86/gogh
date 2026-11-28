@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/config"
+	testtarget "github.com/kyoh86/gogh/v5/app/config"
 )
 
 func TestOverlayDir(t *testing.T) {

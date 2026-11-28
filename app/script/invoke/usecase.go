@@ -10,11 +10,11 @@ import (
 	"os"
 	"os/exec"
 
-	"github.com/kyoh86/gogh/v4/app/script/run"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/script"
-	"github.com/kyoh86/gogh/v4/core/workspace"
-	"github.com/kyoh86/gogh/v4/core/worktree"
+	"github.com/kyoh86/gogh/v5/app/script/run"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/script"
+	"github.com/kyoh86/gogh/v5/core/workspace"
+	"github.com/kyoh86/gogh/v5/core/worktree"
 	"golang.org/x/sync/errgroup"
 )
 

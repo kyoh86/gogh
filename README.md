@@ -2,8 +2,8 @@
 
 Gogh is a tool to manage GitHub repositories efficiently, inspired by [`ghq`](https://github.com/motemen/ghq).
 
-[![`PkgGoDev`](https://pkg.go.dev/github.com/kyoh86/gogh/v4)](https://pkg.go.dev/github.com/kyoh86/gogh/v4)
-[![Go Report Card](https://goreportcard.com/badge/github.com/kyoh86/gogh/v4)](https://goreportcard.com/report/github.com/kyoh86/gogh/v4)
+[![`PkgGoDev`](https://pkg.go.dev/github.com/kyoh86/gogh/v5)](https://pkg.go.dev/github.com/kyoh86/gogh/v5)
+[![Go Report Card](https://goreportcard.com/badge/github.com/kyoh86/gogh/v5)](https://goreportcard.com/report/github.com/kyoh86/gogh/v5)
 [![GitHub release](https://github.com/kyoh86/gogh/actions/workflows/release.yml/badge.svg)](https://github.com/kyoh86/gogh/releases)
 
 ![](./doc/image/gogh.jpg)
@@ -52,7 +52,7 @@ See [#Available commands](#available-commands), [#Overlay Feature](#overlay-feat
 Ensure you have Go installed before running the following commands.
 
 ```console
-$ go install github.com/kyoh86/gogh/v4/cmd/gogh@latest
+$ go install github.com/kyoh86/gogh/v5/cmd/gogh@latest
 ```
 
 ### `Homebrew`/`Linuxbrew`
@@ -60,7 +60,7 @@ $ go install github.com/kyoh86/gogh/v4/cmd/gogh@latest
 ```console
 $ brew tap kyoh86/tap
 $ brew update
-$ brew install kyoh86/tap/gogh
+$ brew install --cask kyoh86/tap/gogh
 ```
 
 ### Shell completions

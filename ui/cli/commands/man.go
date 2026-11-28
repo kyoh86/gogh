@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/ui/cli/flags"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/ui/cli/flags"
 	"github.com/spf13/cobra"
 	"github.com/spf13/cobra/doc"
 )

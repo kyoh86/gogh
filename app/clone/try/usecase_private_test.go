@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/core/git_mock"
-	"github.com/kyoh86/gogh/v4/ui/cli/flags"
+	"github.com/kyoh86/gogh/v5/core/git_mock"
+	"github.com/kyoh86/gogh/v5/ui/cli/flags"
 	"go.uber.org/mock/gomock"
 )
 

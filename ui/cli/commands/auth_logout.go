@@ -8,9 +8,9 @@ import (
 
 	"github.com/apex/log"
 	"github.com/charmbracelet/huh"
-	"github.com/kyoh86/gogh/v4/app/auth/list"
-	"github.com/kyoh86/gogh/v4/app/auth/logout"
-	"github.com/kyoh86/gogh/v4/app/service"
+	"github.com/kyoh86/gogh/v5/app/auth/list"
+	"github.com/kyoh86/gogh/v5/app/auth/logout"
+	"github.com/kyoh86/gogh/v5/app/service"
 	"github.com/spf13/cobra"
 )
 

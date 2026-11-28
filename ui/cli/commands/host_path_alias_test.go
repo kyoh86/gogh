@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/infra/filesystem"
-	"github.com/kyoh86/gogh/v4/ui/cli/commands"
+	"github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/infra/filesystem"
+	"github.com/kyoh86/gogh/v5/ui/cli/commands"
 )
 
 func TestNewHostPathAliasCommand(t *testing.T) {

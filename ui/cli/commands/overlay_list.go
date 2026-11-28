@@ -3,9 +3,9 @@ package commands
 import (
 	"context"
 
-	"github.com/kyoh86/gogh/v4/app/overlay/describe"
-	"github.com/kyoh86/gogh/v4/app/overlay/list"
-	"github.com/kyoh86/gogh/v4/app/service"
+	"github.com/kyoh86/gogh/v5/app/overlay/describe"
+	"github.com/kyoh86/gogh/v5/app/overlay/list"
+	"github.com/kyoh86/gogh/v5/app/service"
 	"github.com/spf13/cobra"
 )
 

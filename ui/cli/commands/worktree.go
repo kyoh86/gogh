@@ -3,8 +3,8 @@ package commands
 import (
 	"context"
 
-	"github.com/kyoh86/gogh/v4/app/service"
-	worktreeapp "github.com/kyoh86/gogh/v4/app/worktree"
+	"github.com/kyoh86/gogh/v5/app/service"
+	worktreeapp "github.com/kyoh86/gogh/v5/app/worktree"
 	"github.com/spf13/cobra"
 )
 
