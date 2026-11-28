@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/kyoh86/gogh/v4/app/script/add"
-	"github.com/kyoh86/gogh/v4/app/service"
+	"github.com/kyoh86/gogh/v5/app/script/add"
+	"github.com/kyoh86/gogh/v5/app/service"
 	"github.com/spf13/cobra"
 )
 
@@ -16,7 +16,7 @@ func NewScriptCreateCommand(_ context.Context, svc *service.ServiceSet) (*cobra.
 	}
 	cmd := &cobra.Command{
 		Use:   "create [flags]",
-		Short: "Create a new script (with $EDITOR)",
+		Short: "Create a new script (with $GOGH_EDITOR or $EDITOR)",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := cmd.Context()
@@ -30,11 +30,28 @@ func NewScriptCreateCommand(_ context.Context, svc *service.ServiceSet) (*cobra.
 
 			// Write initial template
 			initialContent := `-- Gogh script
--- Available globals:
---   gogh.repository.owner: Repository owner
---   gogh.repository.name: Repository name
---   gogh.repository.url: Repository URL
---   gogh.repository.path: Local repository path
+---@class gogh.Repo
+---@field full_path string Local repository full-path
+---@field path string Local repository path
+---@field host string Repository host
+---@field owner string Repository owner
+---@field name string Repository name
+
+---@class gogh.Hook
+---@field id string Hook UUID
+---@field name string Hook name
+---@field repoPattern string Pattern that matched
+---@field triggerEvent string Event that triggered the hook
+---@field operationType string Type of operation that triggered the hook: "script" always.
+---@field operationId string Operation UUID (script UUID)
+
+---@class gogh
+---@field repo gogh.Repo
+---@field hook gogh.Hook
+---@field parent? gogh.Repo|nil
+
+---@type gogh
+_G.gogh = _G.gogh or {}
 
 `
 			if _, err := tmpFile.WriteString(initialContent); err != nil {
@@ -43,7 +60,7 @@ func NewScriptCreateCommand(_ context.Context, svc *service.ServiceSet) (*cobra.
 			tmpFile.Close()
 
 			// Open editor
-			if err := edit(os.Getenv("EDITOR"), tmpFile.Name()); err != nil {
+			if err := edit(tmpFile.Name()); err != nil {
 				return err
 			}
 

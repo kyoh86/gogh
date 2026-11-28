@@ -7,9 +7,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/core/auth"
-	"github.com/kyoh86/gogh/v4/core/auth_mock"
+	"github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/core/auth"
+	"github.com/kyoh86/gogh/v5/core/auth_mock"
 	"go.uber.org/mock/gomock"
 	"golang.org/x/oauth2"
 )

@@ -4,7 +4,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/kyoh86/gogh/v4/core/hook"
+	"github.com/kyoh86/gogh/v5/core/hook"
 )
 
 type Usecase struct {

@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/apex/log"
-	"github.com/kyoh86/gogh/v4/app/clone/try"
+	"github.com/kyoh86/gogh/v5/app/clone/try"
 )
 
 // TryCloneNotify is a wrapper for the TryCloneNotify function to log the status.

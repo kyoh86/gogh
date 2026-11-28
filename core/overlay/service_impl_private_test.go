@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/kyoh86/gogh/v4/typ"
+	"github.com/kyoh86/gogh/v5/typ"
 )
 
 func TestNewOverlayService(t *testing.T) {

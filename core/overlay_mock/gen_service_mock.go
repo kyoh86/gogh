@@ -15,7 +15,7 @@ import (
 	iter "iter"
 	reflect "reflect"
 
-	overlay "github.com/kyoh86/gogh/v4/core/overlay"
+	overlay "github.com/kyoh86/gogh/v5/core/overlay"
 	gomock "go.uber.org/mock/gomock"
 )
 

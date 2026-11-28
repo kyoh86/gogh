@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/core/extra"
-	"github.com/kyoh86/gogh/v4/core/extra_mock"
-	"github.com/kyoh86/gogh/v4/core/repository"
+	"github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/core/extra"
+	"github.com/kyoh86/gogh/v5/core/extra_mock"
+	"github.com/kyoh86/gogh/v5/core/repository"
 	"go.uber.org/mock/gomock"
 )
 

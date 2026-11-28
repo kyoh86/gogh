@@ -7,17 +7,19 @@ import (
 
 	"github.com/apex/log"
 	"github.com/charmbracelet/huh"
-	"github.com/kyoh86/gogh/v4/app/clone/try"
-	"github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/app/create"
-	"github.com/kyoh86/gogh/v4/app/create/template"
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/ui/cli/view"
+	"github.com/kyoh86/gogh/v5/app/clone/try"
+	"github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/app/create"
+	"github.com/kyoh86/gogh/v5/app/create/template"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/ui/cli/flags"
+	"github.com/kyoh86/gogh/v5/ui/cli/view"
 	"github.com/spf13/cobra"
 )
 
 func NewCreateCommand(_ context.Context, svc *service.ServiceSet) (*cobra.Command, error) {
 	var f config.CreateFlags
+	var structure flags.RepositoryStructure
 
 	checkFlags := func(_ context.Context, args []string) (string, error) {
 		if len(args) > 0 {
@@ -43,7 +45,8 @@ func NewCreateCommand(_ context.Context, svc *service.ServiceSet) (*cobra.Comman
 		if f.Template == "" {
 			ropt := create.Options{
 				TryCloneOptions: try.Options{
-					Notify: try.RetryLimit(f.CloneRetryLimit, view.TryCloneNotify(ctx, nil)),
+					Worktree: structure == flags.StructureWorktree,
+					Notify:   try.RetryLimit(f.CloneRetryLimit, view.TryCloneNotify(ctx, nil)),
 				},
 				RepositoryOptions: create.RepositoryOptions{
 					Description:         f.Description,
@@ -91,8 +94,9 @@ func NewCreateCommand(_ context.Context, svc *service.ServiceSet) (*cobra.Comman
 				svc.GitService,
 			).Execute(ctx, refWithAlias, *tmp, template.CreateFromTemplateOptions{
 				TryCloneOptions: try.Options{
-					Timeout: f.CloneRetryTimeout,
-					Notify:  try.RetryLimit(f.CloneRetryLimit, view.TryCloneNotify(ctx, nil)),
+					Worktree: structure == flags.StructureWorktree,
+					Timeout:  f.CloneRetryTimeout,
+					Notify:   try.RetryLimit(f.CloneRetryLimit, view.TryCloneNotify(ctx, nil)),
 				},
 				RepositoryOptions: template.RepositoryOptions{
 					Description:        f.Description,
@@ -118,7 +122,7 @@ func NewCreateCommand(_ context.Context, svc *service.ServiceSet) (*cobra.Comman
 		Args:    cobra.RangeArgs(0, 1),
 		Example: `  It accepts a short notation for a repository
   (for example, "github.com/kyoh86/example") like below.
-    - "<name>": e.g. "example"; 
+    - "<name>": e.g. "example";
     - "<owner>/<name>": e.g. "kyoh86/example"
   They'll be completed with the default host and owner set by "config set-default{-host|-owner}".
 
@@ -174,5 +178,9 @@ func NewCreateCommand(_ context.Context, svc *service.ServiceSet) (*cobra.Comman
 	cmd.Flags().BoolVarP(&f.DeleteBranchOnMerge, "delete-branch-on-merge", "", svc.Flags.Create.DeleteBranchOnMerge, "Allow automatically deleting head branches when pull requests are merged")
 	cmd.Flags().DurationVarP(&f.CloneRetryTimeout, "clone-retry-timeout", "t", svc.Flags.Create.CloneRetryTimeout, "Timeout for each clone attempt")
 	cmd.Flags().IntVarP(&f.CloneRetryLimit, "clone-retry-limit", "", svc.Flags.Create.CloneRetryLimit, "The number of retries to clone a repository")
+	if err := flags.StructureFlag(cmd, &structure, svc.Flags.Create.Structure); err != nil {
+		return nil, fmt.Errorf("initializing structure flag: %s", err)
+	}
+
 	return cmd, nil
 }

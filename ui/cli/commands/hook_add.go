@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kyoh86/gogh/v4/app/hook/add"
-	"github.com/kyoh86/gogh/v4/app/service"
+	"github.com/kyoh86/gogh/v5/app/hook/add"
+	"github.com/kyoh86/gogh/v5/app/service"
 	"github.com/spf13/cobra"
 )
 

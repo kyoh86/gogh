@@ -8,8 +8,8 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	testtarget "github.com/kyoh86/gogh/v4/app/hook/describe"
-	"github.com/kyoh86/gogh/v4/core/hook"
+	testtarget "github.com/kyoh86/gogh/v5/app/hook/describe"
+	"github.com/kyoh86/gogh/v5/core/hook"
 )
 
 func TestJSONUsecase_Execute(t *testing.T) {

@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kyoh86/gogh/v4/core/extra"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/workspace"
+	"github.com/kyoh86/gogh/v5/core/extra"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/workspace"
 )
 
 // Usecase represents the extra create use case

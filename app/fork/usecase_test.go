@@ -10,20 +10,20 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kyoh86/gogh/v4/app/clone/try"
-	"github.com/kyoh86/gogh/v4/app/fork"
-	"github.com/kyoh86/gogh/v4/core/auth"
-	"github.com/kyoh86/gogh/v4/core/git_mock"
-	"github.com/kyoh86/gogh/v4/core/hook"
-	"github.com/kyoh86/gogh/v4/core/hook_mock"
-	"github.com/kyoh86/gogh/v4/core/hosting"
-	"github.com/kyoh86/gogh/v4/core/hosting_mock"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/overlay_mock"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/repository_mock"
-	"github.com/kyoh86/gogh/v4/core/script_mock"
-	"github.com/kyoh86/gogh/v4/core/workspace_mock"
+	"github.com/kyoh86/gogh/v5/app/clone/try"
+	"github.com/kyoh86/gogh/v5/app/fork"
+	"github.com/kyoh86/gogh/v5/core/auth"
+	"github.com/kyoh86/gogh/v5/core/git_mock"
+	"github.com/kyoh86/gogh/v5/core/hook"
+	"github.com/kyoh86/gogh/v5/core/hook_mock"
+	"github.com/kyoh86/gogh/v5/core/hosting"
+	"github.com/kyoh86/gogh/v5/core/hosting_mock"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/overlay_mock"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/repository_mock"
+	"github.com/kyoh86/gogh/v5/core/script_mock"
+	"github.com/kyoh86/gogh/v5/core/workspace_mock"
 	"go.uber.org/mock/gomock"
 )
 
@@ -78,10 +78,25 @@ func TestUsecase_Execute(t *testing.T) {
 					Return(targetRefWithAlias, nil).AnyTimes()
 
 				// Fork repository
-				forkedRepo := &hosting.Repository{Ref: targetRef}
+				forkedRepo := &hosting.Repository{
+					Ref:      targetRef,
+					CloneURL: "https://github.com/target/repo.git",
+					Parent: &hosting.ParentRepository{
+						Ref:      sourceRef,
+						CloneURL: "https://github.com/source/repo.git",
+					},
+				}
 				mockHosting.EXPECT().
 					ForkRepository(gomock.Any(), sourceRef, targetRef, gomock.Any()).
 					Return(forkedRepo, nil)
+
+				pseudoPath := filepath.Join(tmpDir, "github.com/target/repo")
+				mockLayout.EXPECT().
+					PathFor(targetRef).
+					Return(pseudoPath)
+				mockWorkspace.EXPECT().
+					GetPrimaryLayout().
+					Return(mockLayout)
 
 				// Clone repository
 				mockHosting.EXPECT().
@@ -93,17 +108,34 @@ func TestUsecase_Execute(t *testing.T) {
 				mockGit.EXPECT().
 					Clone(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).
 					Return(nil)
+				// New bare + worktree flow
+				mockGit.EXPECT().
+					EnsureRemoteFetchRefspec(gomock.Any(), pseudoPath, "origin").
+					Return(nil)
+				mockGit.EXPECT().
+					Fetch(gomock.Any(), pseudoPath, "origin").
+					Return(nil)
+				mockGit.EXPECT().
+					SetRemoteHead(gomock.Any(), pseudoPath, "origin").
+					Return(nil)
+				mockGit.EXPECT().
+					CreateBranch(gomock.Any(), pseudoPath, "main", "origin/HEAD").
+					Return(nil)
+				mockGit.EXPECT().
+					AddWorktree(gomock.Any(), pseudoPath, "main", ".wt/main").
+					Return(nil)
 				mockGit.EXPECT().
 					SetDefaultRemotes(gomock.Any(), gomock.Any(), []string{forkedRepo.CloneURL}).
 					Return(nil)
-
-				pseudoPath := filepath.Join(tmpDir, "github.com/target/repo")
-				mockLayout.EXPECT().
-					PathFor(targetRef).
-					Return(pseudoPath)
-				mockWorkspace.EXPECT().
-					GetPrimaryLayout().
-					Return(mockLayout)
+				mockGit.EXPECT().
+					SetRemotes(gomock.Any(), pseudoPath, "upstream", []string{forkedRepo.Parent.CloneURL}).
+					Return(nil)
+				mockGit.EXPECT().
+					EnsureRemoteFetchRefspec(gomock.Any(), pseudoPath, "upstream").
+					Return(nil)
+				mockGit.EXPECT().
+					Fetch(gomock.Any(), pseudoPath, "upstream").
+					Return(nil)
 
 				// Hook finds the repository by reference
 				mockFinder.EXPECT().
@@ -200,11 +232,24 @@ func TestUsecase_Execute(t *testing.T) {
 
 				// Fork repository
 				forkedRepo := &hosting.Repository{
-					Ref: repository.NewReference("github.com", "default-owner", "repo"),
+					Ref:      repository.NewReference("github.com", "default-owner", "repo"),
+					CloneURL: "https://github.com/default-owner/repo.git",
+					Parent: &hosting.ParentRepository{
+						Ref:      sourceRef,
+						CloneURL: "https://github.com/source/repo.git",
+					},
 				}
 				mockHosting.EXPECT().
 					ForkRepository(gomock.Any(), sourceRef, defaultRef, gomock.Any()).
 					Return(forkedRepo, nil)
+
+				pseudoPath := filepath.Join(tmpDir, "github.com/target/repo")
+				mockLayout.EXPECT().
+					PathFor(defaultRef).
+					Return(pseudoPath)
+				mockWorkspace.EXPECT().
+					GetPrimaryLayout().
+					Return(mockLayout)
 
 				// Clone repository
 				mockHosting.EXPECT().
@@ -216,17 +261,34 @@ func TestUsecase_Execute(t *testing.T) {
 				mockGit.EXPECT().
 					Clone(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).
 					Return(nil)
+				// New bare + worktree flow
+				mockGit.EXPECT().
+					EnsureRemoteFetchRefspec(gomock.Any(), pseudoPath, "origin").
+					Return(nil)
+				mockGit.EXPECT().
+					Fetch(gomock.Any(), pseudoPath, "origin").
+					Return(nil)
+				mockGit.EXPECT().
+					SetRemoteHead(gomock.Any(), pseudoPath, "origin").
+					Return(nil)
+				mockGit.EXPECT().
+					CreateBranch(gomock.Any(), pseudoPath, "main", "origin/HEAD").
+					Return(nil)
+				mockGit.EXPECT().
+					AddWorktree(gomock.Any(), pseudoPath, "main", ".wt/main").
+					Return(nil)
 				mockGit.EXPECT().
 					SetDefaultRemotes(gomock.Any(), gomock.Any(), []string{forkedRepo.CloneURL}).
 					Return(nil)
-
-				pseudoPath := filepath.Join(tmpDir, "github.com/target/repo")
-				mockLayout.EXPECT().
-					PathFor(defaultRef).
-					Return(pseudoPath)
-				mockWorkspace.EXPECT().
-					GetPrimaryLayout().
-					Return(mockLayout)
+				mockGit.EXPECT().
+					SetRemotes(gomock.Any(), pseudoPath, "upstream", []string{forkedRepo.Parent.CloneURL}).
+					Return(nil)
+				mockGit.EXPECT().
+					EnsureRemoteFetchRefspec(gomock.Any(), pseudoPath, "upstream").
+					Return(nil)
+				mockGit.EXPECT().
+					Fetch(gomock.Any(), pseudoPath, "upstream").
+					Return(nil)
 
 				// Hook finds the repository by reference
 				mockFinder.EXPECT().
@@ -344,6 +406,13 @@ func TestUsecase_Execute(t *testing.T) {
 					ForkRepository(gomock.Any(), sourceRef, targetRef, gomock.Any()).
 					Return(forkedRepo, nil)
 
+				mockLayout.EXPECT().
+					PathFor(targetRef).
+					Return("/path/to/repo")
+				mockWorkspace.EXPECT().
+					GetPrimaryLayout().
+					Return(mockLayout)
+
 				// Clone repository error
 				mockHosting.EXPECT().
 					GetTokenFor(gomock.Any(), targetRef.Host(), targetRef.Owner()).
@@ -354,13 +423,6 @@ func TestUsecase_Execute(t *testing.T) {
 				mockGit.EXPECT().
 					Clone(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).
 					Return(errors.New("cloning error"))
-
-				mockLayout.EXPECT().
-					PathFor(targetRef).
-					Return("/path/to/repo")
-				mockWorkspace.EXPECT().
-					GetPrimaryLayout().
-					Return(mockLayout)
 			},
 			expectErrText: "cloning forked repository",
 		},
@@ -411,8 +473,9 @@ func TestUsecase_Execute(t *testing.T) {
 
 				opts := fork.Options{
 					TryCloneOptions: try.Options{
-						Timeout: 30 * time.Second,
-						Notify:  func(msg try.Status) error { return nil },
+						Worktree: true,
+						Timeout:  30 * time.Second,
+						Notify:   func(msg try.Status) error { return nil },
 					},
 					Target: tc.target,
 				}

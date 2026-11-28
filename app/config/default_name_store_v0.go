@@ -7,8 +7,8 @@ import (
 
 	"github.com/apex/log"
 	yaml "github.com/goccy/go-yaml"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/store"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/store"
 )
 
 type DefaultNameStoreV0 struct{}
@@ -52,7 +52,7 @@ func (d *DefaultNameStoreV0) Load(ctx context.Context, initial func() repository
 }
 
 func (*DefaultNameStoreV0) Source() (string, error) {
-	path, err := AppContextPathFunc("GOGH_TOKENS_PATH", os.UserCacheDir, "tokens.yaml")
+	path, err := AppCachePathFunc("GOGH_TOKENS_PATH", "tokens.yaml")
 	if err != nil {
 		return "", fmt.Errorf("search config path: %w", err)
 	}

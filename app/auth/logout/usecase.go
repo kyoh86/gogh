@@ -3,7 +3,7 @@ package logout
 import (
 	"context"
 
-	"github.com/kyoh86/gogh/v4/core/auth"
+	"github.com/kyoh86/gogh/v5/core/auth"
 )
 
 type Usecase struct {

@@ -6,9 +6,9 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	testtarget "github.com/kyoh86/gogh/v4/app/overlay/list"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/overlay_mock"
+	testtarget "github.com/kyoh86/gogh/v5/app/overlay/list"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/overlay_mock"
 	"go.uber.org/mock/gomock"
 )
 

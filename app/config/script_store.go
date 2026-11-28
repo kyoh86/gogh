@@ -7,13 +7,13 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kyoh86/gogh/v4/core/script"
-	"github.com/kyoh86/gogh/v4/core/store"
+	"github.com/kyoh86/gogh/v5/core/script"
+	"github.com/kyoh86/gogh/v5/core/store"
 )
 
 // ScriptDir returns the path to the script directory.
 func ScriptDir() (string, error) {
-	path, err := AppContextPathFunc("GOGH_SCRIPT_PATH", os.UserConfigDir, "script.v4.toml")
+	path, err := AppConfigPathFunc("GOGH_SCRIPT_PATH", "script.v4.toml")
 	if err != nil {
 		return "", fmt.Errorf("search script path: %w", err)
 	}

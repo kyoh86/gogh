@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/repoprint/repotab"
+	testtarget "github.com/kyoh86/gogh/v5/app/repoprint/repotab"
 )
 
 func TestFormatTimeAgo(t *testing.T) {

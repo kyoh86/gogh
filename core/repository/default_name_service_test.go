@@ -3,8 +3,8 @@ package repository_test
 import (
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/core/gogh"
-	testtarget "github.com/kyoh86/gogh/v4/core/repository"
+	"github.com/kyoh86/gogh/v5/core/gogh"
+	testtarget "github.com/kyoh86/gogh/v5/core/repository"
 )
 
 func TestNewDefaultNameService(t *testing.T) {

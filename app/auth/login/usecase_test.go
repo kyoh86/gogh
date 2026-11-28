@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/auth/login"
-	"github.com/kyoh86/gogh/v4/core/auth_mock"
-	"github.com/kyoh86/gogh/v4/core/hosting_mock"
+	testtarget "github.com/kyoh86/gogh/v5/app/auth/login"
+	"github.com/kyoh86/gogh/v5/core/auth_mock"
+	"github.com/kyoh86/gogh/v5/core/hosting_mock"
 	"go.uber.org/mock/gomock"
 	"golang.org/x/oauth2"
 )

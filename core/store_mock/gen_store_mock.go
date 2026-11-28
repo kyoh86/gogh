@@ -13,7 +13,7 @@ import (
 	context "context"
 	reflect "reflect"
 
-	store "github.com/kyoh86/gogh/v4/core/store"
+	store "github.com/kyoh86/gogh/v5/core/store"
 	gomock "go.uber.org/mock/gomock"
 )
 

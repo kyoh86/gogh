@@ -10,20 +10,20 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kyoh86/gogh/v4/app/clone/try"
-	testtarget "github.com/kyoh86/gogh/v4/app/create/template"
-	"github.com/kyoh86/gogh/v4/core/auth"
-	"github.com/kyoh86/gogh/v4/core/git_mock"
-	"github.com/kyoh86/gogh/v4/core/hook"
-	"github.com/kyoh86/gogh/v4/core/hook_mock"
-	"github.com/kyoh86/gogh/v4/core/hosting"
-	"github.com/kyoh86/gogh/v4/core/hosting_mock"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/overlay_mock"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/repository_mock"
-	"github.com/kyoh86/gogh/v4/core/script_mock"
-	"github.com/kyoh86/gogh/v4/core/workspace_mock"
+	"github.com/kyoh86/gogh/v5/app/clone/try"
+	testtarget "github.com/kyoh86/gogh/v5/app/create/template"
+	"github.com/kyoh86/gogh/v5/core/auth"
+	"github.com/kyoh86/gogh/v5/core/git_mock"
+	"github.com/kyoh86/gogh/v5/core/hook"
+	"github.com/kyoh86/gogh/v5/core/hook_mock"
+	"github.com/kyoh86/gogh/v5/core/hosting"
+	"github.com/kyoh86/gogh/v5/core/hosting_mock"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/overlay_mock"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/repository_mock"
+	"github.com/kyoh86/gogh/v5/core/script_mock"
+	"github.com/kyoh86/gogh/v5/core/workspace_mock"
 	"go.uber.org/mock/gomock"
 )
 
@@ -52,7 +52,9 @@ func TestUsecase_Execute(t *testing.T) {
 			refWithAlias: "github.com/kyoh86/new-repo",
 			tmp:          repository.NewReference("github.com", "kyoh86", "template-repo"),
 			options: testtarget.CreateFromTemplateOptions{
-				TryCloneOptions: try.Options{},
+				TryCloneOptions: try.Options{
+					Worktree: true,
+				},
 				RepositoryOptions: hosting.CreateRepositoryFromTemplateOptions{
 					Description: "New repository from template",
 					Private:     true,
@@ -108,6 +110,12 @@ func TestUsecase_Execute(t *testing.T) {
 				// Set expectations for GitService.Clone
 				mockGit.EXPECT().AuthenticateWithUsernamePassword(gomock.Any(), "kyoh86", "").Return(mockGit, nil)
 				mockGit.EXPECT().Clone(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).Return(nil)
+				// New bare + worktree flow
+				mockGit.EXPECT().EnsureRemoteFetchRefspec(gomock.Any(), pseudoPath, "origin").Return(nil)
+				mockGit.EXPECT().Fetch(gomock.Any(), pseudoPath, "origin").Return(nil)
+				mockGit.EXPECT().SetRemoteHead(gomock.Any(), pseudoPath, "origin").Return(nil)
+				mockGit.EXPECT().CreateBranch(gomock.Any(), pseudoPath, "main", "origin/HEAD").Return(nil)
+				mockGit.EXPECT().AddWorktree(gomock.Any(), pseudoPath, "main", ".wt/main").Return(nil)
 				mockGit.EXPECT().SetDefaultRemotes(gomock.Any(), pseudoPath, []string{pseudoCloneURL}).Return(nil)
 
 				// Hook finds the repository by reference

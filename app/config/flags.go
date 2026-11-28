@@ -7,7 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kyoh86/gogh/v4/core/repository"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/worktree"
 )
 
 func LocationFormatter(v string) (repository.LocationFormat, error) {
@@ -27,6 +28,23 @@ func LocationFormatter(v string) (repository.LocationFormat, error) {
 	return nil, fmt.Errorf("invalid format: %q", v)
 }
 
+func WorktreeFormatter(v string) (worktree.Format, error) {
+	switch v {
+	case "", "default":
+		return worktree.FormatDefault, nil
+	case "full-path", "full":
+		return worktree.FormatFullPath, nil
+	case "json":
+		return worktree.FormatJSON, nil
+	case "fields":
+		return worktree.FormatFields("\t"), nil
+	}
+	if strings.HasPrefix(v, "fields:") {
+		return worktree.FormatFields(v[len("fields:"):]), nil
+	}
+	return nil, fmt.Errorf("invalid worktree format: %q", v)
+}
+
 // BundleDumpFlags is a struct that contains flags for dumping a bundle.
 type BundleDumpFlags struct {
 	File string `yaml:"file,omitempty" toml:"file,omitempty"`
@@ -43,6 +61,7 @@ type BundleRestoreFlags struct {
 // CloneFlags is a struct that contains flags for cloning a repository.
 type CloneFlags struct {
 	CloneRetryTimeout time.Duration `yaml:"cloneRetryTimeout,omitempty" toml:"clone-retry-timeout,omitempty"`
+	Structure         string        `yaml:"structure,omitempty" toml:"structure,omitempty"`
 	DryRun            bool          `yaml:"-" toml:"-"`
 }
 
@@ -55,6 +74,7 @@ type CreateFlags struct {
 	GitignoreTemplate   string        `yaml:"gitignoreTemplate,omitempty" toml:"gitignore-template,omitempty"`
 	CloneRetryTimeout   time.Duration `yaml:"cloneRetryTimeout,omitempty" toml:"clone-retry-timeout,omitempty"`
 	CloneRetryLimit     int           `yaml:"cloneRetryLimit,omitempty" toml:"clone-retry-limit,omitempty"`
+	Structure           string        `yaml:"structure,omitempty" toml:"structure,omitempty"`
 	DisableWiki         bool          `yaml:"disableWiki,omitempty" toml:"disable-wiki,omitempty"`
 	DisableDownloads    bool          `yaml:"disableDownloads,omitempty" toml:"disable-downloads,omitempty"`
 	IsTemplate          bool          `yaml:"-" toml:"-"`
@@ -102,6 +122,7 @@ type ForkFlags struct {
 	DefaultBranchOnly bool          `yaml:"defaultBranchOnly,omitempty" toml:"default-branch-only,omitempty"`
 	CloneRetryTimeout time.Duration `yaml:"cloneRetryTimeout,omitempty" toml:"clone-retry-timeout,omitempty"`
 	CloneRetryLimit   int           `yaml:"cloneRetryLimit,omitempty" toml:"clone-retry-limit,omitempty"`
+	Structure         string        `yaml:"structure,omitempty" toml:"structure,omitempty"`
 }
 
 // Flags is a struct that contains all the flags for the application.
@@ -139,6 +160,7 @@ func DefaultFlags() *Flags {
 	f.BundleRestore.CloneRetryTimeout = 5 * time.Minute
 
 	f.Clone.CloneRetryTimeout = 5 * time.Minute
+	f.Clone.Structure = "worktree"
 
 	f.Repos.Limit = 30
 	f.Repos.Color = "auto"
@@ -146,10 +168,12 @@ func DefaultFlags() *Flags {
 
 	f.Create.CloneRetryTimeout = 5 * time.Minute
 	f.Create.CloneRetryLimit = 3
+	f.Create.Structure = "worktree"
 
 	f.List.Limit = 100
 
 	f.Fork.CloneRetryTimeout = 5 * time.Minute
 	f.Fork.CloneRetryLimit = 3
+	f.Fork.Structure = "worktree"
 	return f
 }

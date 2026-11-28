@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/script/remove"
-	"github.com/kyoh86/gogh/v4/core/script_mock"
+	testtarget "github.com/kyoh86/gogh/v5/app/script/remove"
+	"github.com/kyoh86/gogh/v5/core/script_mock"
 	"go.uber.org/mock/gomock"
 )
 
