@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	testtarget "github.com/kyoh86/gogh/v4/app/extra/describe"
-	"github.com/kyoh86/gogh/v4/core/extra"
-	"github.com/kyoh86/gogh/v4/core/repository"
+	testtarget "github.com/kyoh86/gogh/v5/app/extra/describe"
+	"github.com/kyoh86/gogh/v5/core/extra"
+	"github.com/kyoh86/gogh/v5/core/repository"
 )
 
 func TestJSONUsecase_Execute_AutoExtra(t *testing.T) {

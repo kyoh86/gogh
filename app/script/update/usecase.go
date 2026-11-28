@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/kyoh86/gogh/v4/core/script"
+	"github.com/kyoh86/gogh/v5/core/script"
 )
 
 // Usecase is a struct that encapsulates the script service for updating scripts.

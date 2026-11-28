@@ -12,7 +12,7 @@ package auth_mock
 import (
 	reflect "reflect"
 
-	auth "github.com/kyoh86/gogh/v4/core/auth"
+	auth "github.com/kyoh86/gogh/v5/core/auth"
 	gomock "go.uber.org/mock/gomock"
 )
 

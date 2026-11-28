@@ -5,9 +5,9 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
-	"github.com/kyoh86/gogh/v4/core/hook"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/script"
+	"github.com/kyoh86/gogh/v5/core/hook"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/script"
 )
 
 type Options struct {

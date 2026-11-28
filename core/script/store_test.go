@@ -7,7 +7,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/core/script"
+	"github.com/kyoh86/gogh/v5/core/script"
 )
 
 // Ensure mockScriptSourceStore implements the interface

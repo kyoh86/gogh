@@ -9,7 +9,7 @@ import (
 	"text/template"
 
 	"github.com/goccy/go-yaml"
-	"github.com/kyoh86/gogh/v4/app/service"
+	"github.com/kyoh86/gogh/v5/app/service"
 	"github.com/spf13/cobra"
 )
 
@@ -54,6 +54,7 @@ func NewConfigShowCommand(_ context.Context, svc *service.ServiceSet) (*cobra.Co
 				"flagsSource":       flagsSource,
 				"workspaceSource":   workspaceSource,
 				"roots":             svc.WorkspaceService.GetRoots(),
+				"hostPathAliases":   svc.WorkspaceService.GetHostPathAliases(),
 				"defaultHost":       svc.DefaultNameService.GetDefaultHost(),
 				"defaultNames":      svc.DefaultNameService.GetMap(),
 				"tokens":            svc.TokenService.Entries(),

@@ -1,17 +1,18 @@
 package service
 
 import (
-	"github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/core/auth"
-	"github.com/kyoh86/gogh/v4/core/extra"
-	"github.com/kyoh86/gogh/v4/core/git"
-	"github.com/kyoh86/gogh/v4/core/hook"
-	"github.com/kyoh86/gogh/v4/core/hosting"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/script"
-	"github.com/kyoh86/gogh/v4/core/store"
-	"github.com/kyoh86/gogh/v4/core/workspace"
+	"github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/core/auth"
+	"github.com/kyoh86/gogh/v5/core/extra"
+	"github.com/kyoh86/gogh/v5/core/git"
+	"github.com/kyoh86/gogh/v5/core/hook"
+	"github.com/kyoh86/gogh/v5/core/hosting"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/script"
+	"github.com/kyoh86/gogh/v5/core/store"
+	"github.com/kyoh86/gogh/v5/core/workspace"
+	"github.com/kyoh86/gogh/v5/core/worktree"
 )
 
 type ServiceSet struct {
@@ -44,4 +45,5 @@ type ServiceSet struct {
 	FinderService       workspace.FinderService
 	AuthenticateService auth.AuthenticateService
 	GitService          git.GitService
+	WorktreeService     worktree.Service
 }

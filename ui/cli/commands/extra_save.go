@@ -6,10 +6,10 @@ import (
 	"fmt"
 
 	"github.com/apex/log"
-	"github.com/kyoh86/gogh/v4/app/cwd"
-	"github.com/kyoh86/gogh/v4/app/extra/save"
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/ui/cli/view"
+	"github.com/kyoh86/gogh/v5/app/cwd"
+	"github.com/kyoh86/gogh/v5/app/extra/save"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/ui/cli/view"
 	"github.com/spf13/cobra"
 )
 

@@ -4,7 +4,7 @@ import (
 	"sync"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/typ"
+	testtarget "github.com/kyoh86/gogh/v5/typ"
 )
 
 // TestItem implements the ID() method required by Set

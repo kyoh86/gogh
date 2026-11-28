@@ -6,7 +6,7 @@
 
 ## Project Location
 - gogh is managed at `github.com/kyoh86/gogh`
-- Package names may have version suffixes (e.g., `github.com/kyoh86/gogh/v4`)
+- Package names may have version suffixes (e.g., `github.com/kyoh86/gogh/v5`)
 
 ## How to Write Tests
 - Tests for private functions/methods: Place in a file named `_private_test.go` in the same package

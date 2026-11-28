@@ -7,9 +7,9 @@ import (
 
 	"github.com/apex/log"
 	yaml "github.com/goccy/go-yaml"
-	"github.com/kyoh86/gogh/v4/core/auth"
-	"github.com/kyoh86/gogh/v4/core/store"
-	"github.com/kyoh86/gogh/v4/typ"
+	"github.com/kyoh86/gogh/v5/core/auth"
+	"github.com/kyoh86/gogh/v5/core/store"
+	"github.com/kyoh86/gogh/v5/typ"
 	"golang.org/x/oauth2"
 )
 
@@ -63,7 +63,7 @@ func NewTokenStoreV0() *TokenStoreV0 {
 }
 
 func (*TokenStoreV0) Source() (string, error) {
-	path, err := AppContextPathFunc("GOGH_TOKENS_PATH", os.UserCacheDir, "tokens.yaml")
+	path, err := AppCachePathFunc("GOGH_TOKENS_PATH", "tokens.yaml")
 	if err != nil {
 		return "", fmt.Errorf("search config path: %w", err)
 	}

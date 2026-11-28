@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/core/auth"
+	"github.com/kyoh86/gogh/v5/core/auth"
 	"golang.org/x/oauth2"
 )
 

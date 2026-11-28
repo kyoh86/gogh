@@ -4,9 +4,9 @@ import (
 	"context"
 	"os"
 
-	scriptedit "github.com/kyoh86/gogh/v4/app/script/edit"
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/ui/cli/completion"
+	scriptedit "github.com/kyoh86/gogh/v5/app/script/edit"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/ui/cli/completion"
 	"github.com/spf13/cobra"
 )
 
@@ -36,7 +36,7 @@ func NewScriptEditCommand(_ context.Context, svc *service.ServiceSet) (*cobra.Co
 			}
 			tmpFile.Close()
 
-			if err := edit(os.Getenv("EDITOR"), tmpFile.Name()); err != nil {
+			if err := edit(tmpFile.Name()); err != nil {
 				return err
 			}
 

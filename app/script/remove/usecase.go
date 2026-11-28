@@ -3,7 +3,7 @@ package remove
 import (
 	"context"
 
-	"github.com/kyoh86/gogh/v4/core/script"
+	"github.com/kyoh86/gogh/v5/core/script"
 )
 
 type Usecase struct {

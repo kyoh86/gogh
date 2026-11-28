@@ -4,15 +4,15 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kyoh86/gogh/v4/app/clone/try"
-	"github.com/kyoh86/gogh/v4/app/hook/invoke"
-	"github.com/kyoh86/gogh/v4/core/git"
-	"github.com/kyoh86/gogh/v4/core/hook"
-	"github.com/kyoh86/gogh/v4/core/hosting"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/script"
-	"github.com/kyoh86/gogh/v4/core/workspace"
+	"github.com/kyoh86/gogh/v5/app/clone/try"
+	"github.com/kyoh86/gogh/v5/app/hook/invoke"
+	"github.com/kyoh86/gogh/v5/core/git"
+	"github.com/kyoh86/gogh/v5/core/hook"
+	"github.com/kyoh86/gogh/v5/core/hosting"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/script"
+	"github.com/kyoh86/gogh/v5/core/workspace"
 )
 
 // Usecase represents the use case for creating a repository from a template.

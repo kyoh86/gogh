@@ -9,10 +9,10 @@ import (
 	"slices"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/overlay_mock"
-	"github.com/kyoh86/gogh/v4/typ"
+	testtarget "github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/overlay_mock"
+	"github.com/kyoh86/gogh/v5/typ"
 	"go.uber.org/mock/gomock"
 )
 

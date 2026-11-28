@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"iter"
 
-	"github.com/kyoh86/gogh/v4/core/hosting"
-	"github.com/kyoh86/gogh/v4/typ"
+	"github.com/kyoh86/gogh/v5/core/hosting"
+	"github.com/kyoh86/gogh/v5/typ"
 )
 
 type Usecase struct {

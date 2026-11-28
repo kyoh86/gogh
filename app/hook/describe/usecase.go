@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/kyoh86/gogh/v4/core/hook"
+	"github.com/kyoh86/gogh/v5/core/hook"
 )
 
 // Hook represents the hook type

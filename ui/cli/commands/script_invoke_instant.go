@@ -9,10 +9,10 @@ import (
 	"strings"
 
 	"github.com/apex/log"
-	"github.com/kyoh86/gogh/v4/app/cwd"
-	"github.com/kyoh86/gogh/v4/app/list"
-	"github.com/kyoh86/gogh/v4/app/script/invoke"
-	"github.com/kyoh86/gogh/v4/app/service"
+	"github.com/kyoh86/gogh/v5/app/cwd"
+	"github.com/kyoh86/gogh/v5/app/list"
+	"github.com/kyoh86/gogh/v5/app/script/invoke"
+	"github.com/kyoh86/gogh/v5/app/service"
 	"github.com/spf13/cobra"
 )
 

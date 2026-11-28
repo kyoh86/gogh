@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/kyoh86/gogh/v4/app/config"
+	"github.com/kyoh86/gogh/v5/app/config"
 )
 
 func TestScriptSourceStore_Source(t *testing.T) {
@@ -41,6 +41,7 @@ func TestScriptSourceStore_Source(t *testing.T) {
 	}
 
 	// Test error path by overriding AppContextPathFunc
+	t.Setenv("GOGH_HOOK_CONTENT_PATH", "")
 	originalFunc := config.AppContextPathFunc
 	defer func() {
 		config.AppContextPathFunc = originalFunc

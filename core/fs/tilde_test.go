@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/core/fs"
+	testtarget "github.com/kyoh86/gogh/v5/core/fs"
 )
 
 func TestReplaceTildeWithHome(t *testing.T) {
