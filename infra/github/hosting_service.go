@@ -296,7 +296,7 @@ func (s *HostingService) ListRepository(ctx context.Context, opts hosting.ListRe
 					hosting.RepositoryPrivacyPublic:  githubv4.RepositoryPrivacyPublic,
 					hosting.RepositoryPrivacyPrivate: githubv4.RepositoryPrivacyPrivate,
 				}, opts.Privacy); err != nil {
-					yield(nil, fmt.Errorf("invalid privacy option %q", opts.Privacy))
+					yield(nil, fmt.Errorf("invalid privacy option %d", opts.Privacy))
 					return
 				}
 				orderField := githubv4.RepositoryOrderFieldUpdatedAt
@@ -307,7 +307,7 @@ func (s *HostingService) ListRepository(ctx context.Context, opts hosting.ListRe
 					hosting.RepositoryOrderFieldName:       githubv4.RepositoryOrderFieldName,
 					hosting.RepositoryOrderFieldStargazers: githubv4.RepositoryOrderFieldStargazers,
 				}, opts.OrderBy.Field); err != nil {
-					yield(nil, fmt.Errorf("invalid order field %q", opts.OrderBy.Field))
+					yield(nil, fmt.Errorf("invalid order field %d", opts.OrderBy.Field))
 					return
 				}
 				orderDirection := githubv4.OrderDirectionDesc
@@ -315,23 +315,23 @@ func (s *HostingService) ListRepository(ctx context.Context, opts hosting.ListRe
 					hosting.OrderDirectionAsc:  githubv4.OrderDirectionAsc,
 					hosting.OrderDirectionDesc: githubv4.OrderDirectionDesc,
 				}, opts.OrderBy.Direction); err != nil {
-					yield(nil, fmt.Errorf("invalid order direction %q", opts.OrderBy.Direction))
+					yield(nil, fmt.Errorf("invalid order direction %d", opts.OrderBy.Direction))
 					return
 				}
 				affs, err := convertOwnerAffiliations(opts.OwnerAffiliations)
 				if err != nil {
-					yield(nil, fmt.Errorf("invalid owner affiliations %q: %w", opts.OwnerAffiliations, err))
+					yield(nil, fmt.Errorf("invalid owner affiliations %v: %w", opts.OwnerAffiliations, err))
 					return
 				}
 
 				isFork, err := opts.IsFork.AsBoolPtr()
 				if err != nil {
-					yield(nil, fmt.Errorf("invalid isFork option %q: %w", opts.IsFork, err))
+					yield(nil, fmt.Errorf("invalid isFork option %d: %w", opts.IsFork, err))
 					return
 				}
 				isArchived, err := opts.IsArchived.AsBoolPtr()
 				if err != nil {
-					yield(nil, fmt.Errorf("invalid isArchived option %q: %w", opts.IsArchived, err))
+					yield(nil, fmt.Errorf("invalid isArchived option %d: %w", opts.IsArchived, err))
 					return
 				}
 				repos, err := githubv4.ListRepos(
