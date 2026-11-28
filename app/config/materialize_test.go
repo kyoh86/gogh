@@ -6,11 +6,22 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/core/store"
+	testtarget "github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/core/store"
 )
+
+func setHome(t *testing.T, home string) {
+	t.Helper()
+	if runtime.GOOS == "windows" {
+		t.Setenv("USERPROFILE", home)
+		t.Setenv("HOME", "")
+		return
+	}
+	t.Setenv("HOME", home)
+}
 
 func TestAppContextPath(t *testing.T) {
 	testCases := []struct {
@@ -78,6 +89,112 @@ func TestAppContextPath(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestAppConfigPath(t *testing.T) {
+	t.Run("specific path wins", func(t *testing.T) {
+		t.Setenv("TEST_GOGH_PATH", "/custom/path")
+		t.Setenv("GOGH_CONFIG_HOME", "/config-home")
+
+		got, err := testtarget.AppConfigPath("TEST_GOGH_PATH", "workspace.v4.toml")
+		if err != nil {
+			t.Fatalf("AppConfigPath() error = %v, want nil", err)
+		}
+		if got != "/custom/path" {
+			t.Errorf("AppConfigPath() = %v, want /custom/path", got)
+		}
+	})
+
+	t.Run("config home fallback", func(t *testing.T) {
+		t.Setenv("TEST_GOGH_PATH", "")
+		t.Setenv("GOGH_CONFIG_HOME", "/config-home")
+
+		got, err := testtarget.AppConfigPath("TEST_GOGH_PATH", "workspace.v4.toml")
+		if err != nil {
+			t.Fatalf("AppConfigPath() error = %v, want nil", err)
+		}
+		want := filepath.Join("/config-home", "workspace.v4.toml")
+		if got != want {
+			t.Errorf("AppConfigPath() = %v, want %v", got, want)
+		}
+	})
+
+	t.Run("expands tilde in specific path", func(t *testing.T) {
+		home := t.TempDir()
+		setHome(t, home)
+		t.Setenv("TEST_GOGH_PATH", "~/custom.toml")
+		t.Setenv("GOGH_CONFIG_HOME", "/config-home")
+
+		got, err := testtarget.AppConfigPath("TEST_GOGH_PATH", "workspace.v4.toml")
+		if err != nil {
+			t.Fatalf("AppConfigPath() error = %v, want nil", err)
+		}
+		want := filepath.Join(home, "custom.toml")
+		if got != want {
+			t.Errorf("AppConfigPath() = %v, want %v", got, want)
+		}
+	})
+
+	t.Run("expands tilde in config home", func(t *testing.T) {
+		home := t.TempDir()
+		setHome(t, home)
+		t.Setenv("TEST_GOGH_PATH", "")
+		t.Setenv("GOGH_CONFIG_HOME", "~/gogh-config")
+
+		got, err := testtarget.AppConfigPath("TEST_GOGH_PATH", "workspace.v4.toml")
+		if err != nil {
+			t.Fatalf("AppConfigPath() error = %v, want nil", err)
+		}
+		want := filepath.Join(home, "gogh-config", "workspace.v4.toml")
+		if got != want {
+			t.Errorf("AppConfigPath() = %v, want %v", got, want)
+		}
+	})
+}
+
+func TestAppCachePath(t *testing.T) {
+	t.Run("specific path wins", func(t *testing.T) {
+		t.Setenv("TEST_GOGH_PATH", "/custom/path")
+		t.Setenv("GOGH_CACHE_HOME", "/cache-home")
+
+		got, err := testtarget.AppCachePath("TEST_GOGH_PATH", "tokens.v4.toml")
+		if err != nil {
+			t.Fatalf("AppCachePath() error = %v, want nil", err)
+		}
+		if got != "/custom/path" {
+			t.Errorf("AppCachePath() = %v, want /custom/path", got)
+		}
+	})
+
+	t.Run("cache home fallback", func(t *testing.T) {
+		t.Setenv("TEST_GOGH_PATH", "")
+		t.Setenv("GOGH_CACHE_HOME", "/cache-home")
+
+		got, err := testtarget.AppCachePath("TEST_GOGH_PATH", "tokens.v4.toml")
+		if err != nil {
+			t.Fatalf("AppCachePath() error = %v, want nil", err)
+		}
+		want := filepath.Join("/cache-home", "tokens.v4.toml")
+		if got != want {
+			t.Errorf("AppCachePath() = %v, want %v", got, want)
+		}
+	})
+
+	t.Run("expands tilde in cache home", func(t *testing.T) {
+		home := t.TempDir()
+		setHome(t, home)
+		t.Setenv("TEST_GOGH_PATH", "")
+		t.Setenv("GOGH_CACHE_HOME", "~/gogh-cache")
+
+		got, err := testtarget.AppCachePath("TEST_GOGH_PATH", "tokens.v4.toml")
+		if err != nil {
+			t.Fatalf("AppCachePath() error = %v, want nil", err)
+		}
+		want := filepath.Join(home, "gogh-cache", "tokens.v4.toml")
+		if got != want {
+			t.Errorf("AppCachePath() = %v, want %v", got, want)
+		}
+	})
 }
 
 // Mock loader for testing LoadAlternative

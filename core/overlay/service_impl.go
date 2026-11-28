@@ -7,7 +7,7 @@ import (
 	"iter"
 	"sync"
 
-	"github.com/kyoh86/gogh/v4/core/set"
+	"github.com/kyoh86/gogh/v5/core/set"
 )
 
 // serviceImpl is the default implementation of OverlayService.

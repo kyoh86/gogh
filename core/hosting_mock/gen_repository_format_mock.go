@@ -12,7 +12,7 @@ package hosting_mock
 import (
 	reflect "reflect"
 
-	hosting "github.com/kyoh86/gogh/v4/core/hosting"
+	hosting "github.com/kyoh86/gogh/v5/core/hosting"
 	gomock "go.uber.org/mock/gomock"
 )
 

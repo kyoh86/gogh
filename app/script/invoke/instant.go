@@ -6,8 +6,8 @@ import (
 	"os"
 	"os/exec"
 
-	"github.com/kyoh86/gogh/v4/app/script/run"
-	"github.com/kyoh86/gogh/v4/core/repository"
+	"github.com/kyoh86/gogh/v5/app/script/run"
+	"github.com/kyoh86/gogh/v5/core/repository"
 	"golang.org/x/sync/errgroup"
 )
 

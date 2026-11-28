@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/typ"
+	testtarget "github.com/kyoh86/gogh/v5/typ"
 )
 
 // TestTristateValues ensures the constants have the expected values

@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/kyoh86/gogh/v4/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/overlay"
 )
 
 type Usecase struct {

@@ -7,9 +7,9 @@ import (
 
 	"github.com/apex/log"
 	yaml "github.com/goccy/go-yaml"
-	"github.com/kyoh86/gogh/v4/core/fs"
-	"github.com/kyoh86/gogh/v4/core/store"
-	"github.com/kyoh86/gogh/v4/core/workspace"
+	"github.com/kyoh86/gogh/v5/core/fs"
+	"github.com/kyoh86/gogh/v5/core/store"
+	"github.com/kyoh86/gogh/v5/core/workspace"
 )
 
 // WorkspaceStoreV0 is a repository for managing workspace configuration.
@@ -50,7 +50,7 @@ func (w *WorkspaceStoreV0) Load(ctx context.Context, initial func() workspace.Wo
 }
 
 func (*WorkspaceStoreV0) Source() (string, error) {
-	path, err := AppContextPathFunc("GOGH_CONFIG_PATH", os.UserConfigDir, "config.yaml")
+	path, err := AppConfigPathFunc("GOGH_CONFIG_PATH", "config.yaml")
 	if err != nil {
 		return "", fmt.Errorf("search config path: %w", err)
 	}

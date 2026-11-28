@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 
 	"github.com/apex/log"
-	"github.com/kyoh86/gogh/v4/app/overlay/add"
-	"github.com/kyoh86/gogh/v4/app/service"
+	"github.com/kyoh86/gogh/v5/app/overlay/add"
+	"github.com/kyoh86/gogh/v5/app/service"
 	"github.com/spf13/cobra"
 )
 

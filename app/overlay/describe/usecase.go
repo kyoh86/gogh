@@ -7,7 +7,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/kyoh86/gogh/v4/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/overlay"
 )
 
 // Overlay represents the overlay type

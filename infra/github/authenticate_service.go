@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/google/go-github/v80/github"
-	"github.com/kyoh86/gogh/v4/core/auth"
+	"github.com/kyoh86/gogh/v5/core/auth"
 	"golang.org/x/oauth2"
 	"golang.org/x/sync/errgroup"
 )

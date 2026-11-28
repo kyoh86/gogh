@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/kyoh86/gogh/v4/app/overlay/describe"
-	"github.com/kyoh86/gogh/v4/core/overlay"
+	"github.com/kyoh86/gogh/v5/app/overlay/describe"
+	"github.com/kyoh86/gogh/v5/core/overlay"
 )
 
 // Usecase for running overlay overlays

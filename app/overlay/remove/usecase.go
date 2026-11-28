@@ -3,7 +3,7 @@ package remove
 import (
 	"context"
 
-	"github.com/kyoh86/gogh/v4/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/overlay"
 )
 
 // Usecase represents the create use case

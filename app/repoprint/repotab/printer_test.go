@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kyoh86/gogh/v4/app/repoprint/repotab"
-	"github.com/kyoh86/gogh/v4/core/hosting"
-	"github.com/kyoh86/gogh/v4/core/repository"
+	"github.com/kyoh86/gogh/v5/app/repoprint/repotab"
+	"github.com/kyoh86/gogh/v5/core/hosting"
+	"github.com/kyoh86/gogh/v5/core/repository"
 )
 
 func TestNewPrinter(t *testing.T) {

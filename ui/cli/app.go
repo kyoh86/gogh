@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/typ"
-	"github.com/kyoh86/gogh/v4/ui/cli/commands"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/typ"
+	"github.com/kyoh86/gogh/v5/ui/cli/commands"
 	"github.com/spf13/cobra"
 )
 
@@ -211,10 +211,21 @@ func NewApp(
 	configAuthCommand.GroupID = ""
 	configRootsCommand := typ.Ptr(*rootsCommand)
 	configRootsCommand.GroupID = ""
+	hostPathAliasCommand, err := cmdWithSubs(
+		ctx, svc,
+		commands.NewHostPathAliasCommand,
+		nil,
+		commands.NewHostPathAliasSetCommand,
+		commands.NewHostPathAliasRemoveCommand,
+		commands.NewHostPathAliasListCommand,
+	)
+	if err != nil {
+		return nil, err
+	}
 	configCommand, err := cmdWithSubs(
 		ctx, svc,
 		commands.NewConfigCommand,
-		[]*cobra.Command{configAuthCommand, configRootsCommand},
+		[]*cobra.Command{configAuthCommand, configRootsCommand, hostPathAliasCommand},
 		commands.NewConfigShowCommand,
 		commands.NewSetDefaultHostCommand,
 		commands.NewSetDefaultOwnerCommand,
@@ -247,6 +258,7 @@ func NewApp(
 		{fn: commands.NewReposCommand, group: groupShow},
 		{fn: commands.NewDeleteCommand, group: groupManipulate},
 		{fn: commands.NewForkCommand, group: groupManipulate},
+		{fn: commands.NewWorktreeCommand, group: groupManipulate},
 	} {
 		c, err := sub.fn(ctx, svc)
 		if err != nil {

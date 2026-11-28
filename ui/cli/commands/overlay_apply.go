@@ -7,11 +7,11 @@ import (
 	"strings"
 
 	"github.com/apex/log"
-	"github.com/kyoh86/gogh/v4/app/cwd"
-	"github.com/kyoh86/gogh/v4/app/list"
-	"github.com/kyoh86/gogh/v4/app/overlay/apply"
-	"github.com/kyoh86/gogh/v4/app/service"
-	"github.com/kyoh86/gogh/v4/ui/cli/completion"
+	"github.com/kyoh86/gogh/v5/app/cwd"
+	"github.com/kyoh86/gogh/v5/app/list"
+	"github.com/kyoh86/gogh/v5/app/overlay/apply"
+	"github.com/kyoh86/gogh/v5/app/service"
+	"github.com/kyoh86/gogh/v5/ui/cli/completion"
 	"github.com/spf13/cobra"
 )
 

@@ -3,14 +3,15 @@ package github_test
 import (
 	"context"
 	"net/url"
+	"strings"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/core/auth"
-	"github.com/kyoh86/gogh/v4/core/auth_mock"
-	"github.com/kyoh86/gogh/v4/core/hosting"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/repository_mock"
-	testtarget "github.com/kyoh86/gogh/v4/infra/github"
+	"github.com/kyoh86/gogh/v5/core/auth"
+	"github.com/kyoh86/gogh/v5/core/auth_mock"
+	"github.com/kyoh86/gogh/v5/core/hosting"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/repository_mock"
+	testtarget "github.com/kyoh86/gogh/v5/infra/github"
 	"go.uber.org/mock/gomock"
 )
 
@@ -187,6 +188,9 @@ func TestGetTokenFor(t *testing.T) {
 		_, _, err := service.GetTokenFor(ctx, ref.Host(), ref.Owner())
 		if err == nil {
 			t.Error("Expected error for missing token, got nil")
+		}
+		if !strings.Contains(err.Error(), "getting default token for github.com/default-owner: no token found") {
+			t.Errorf("Expected missing default token error, got %v", err)
 		}
 	})
 }

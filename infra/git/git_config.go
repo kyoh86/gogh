@@ -18,7 +18,7 @@ import (
 
 	"github.com/go-git/go-git/v5/plumbing/format/config"
 	"github.com/go-git/go-git/v5/plumbing/format/gitignore"
-	"github.com/kyoh86/gogh/v4/core/fs"
+	"github.com/kyoh86/gogh/v5/core/fs"
 )
 
 // Function variables that can be mocked in tests

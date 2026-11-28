@@ -7,9 +7,9 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/kyoh86/gogh/v4/app/config"
-	"github.com/kyoh86/gogh/v4/core/hook"
-	"github.com/kyoh86/gogh/v4/core/hook_mock"
+	"github.com/kyoh86/gogh/v5/app/config"
+	"github.com/kyoh86/gogh/v5/core/hook"
+	"github.com/kyoh86/gogh/v5/core/hook_mock"
 	"go.uber.org/mock/gomock"
 )
 

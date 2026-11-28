@@ -2,8 +2,8 @@
 
 Gogh is a tool to manage GitHub repositories efficiently, inspired by [`ghq`](https://github.com/motemen/ghq).
 
-[![`PkgGoDev`](https://pkg.go.dev/github.com/kyoh86/gogh/v4)](https://pkg.go.dev/github.com/kyoh86/gogh/v4)
-[![Go Report Card](https://goreportcard.com/badge/github.com/kyoh86/gogh/v4)](https://goreportcard.com/report/github.com/kyoh86/gogh/v4)
+[![`PkgGoDev`](https://pkg.go.dev/github.com/kyoh86/gogh/v5)](https://pkg.go.dev/github.com/kyoh86/gogh/v5)
+[![Go Report Card](https://goreportcard.com/badge/github.com/kyoh86/gogh/v5)](https://goreportcard.com/report/github.com/kyoh86/gogh/v5)
 [![GitHub release](https://github.com/kyoh86/gogh/actions/workflows/release.yml/badge.svg)](https://github.com/kyoh86/gogh/releases)
 
 ![](./doc/image/gogh.jpg)
@@ -52,7 +52,7 @@ See [#Available commands](#available-commands), [#Overlay Feature](#overlay-feat
 Ensure you have Go installed before running the following commands.
 
 ```console
-$ go install github.com/kyoh86/gogh/v4/cmd/gogh@latest
+$ go install github.com/kyoh86/gogh/v5/cmd/gogh@latest
 ```
 
 ### `Homebrew`/`Linuxbrew`
@@ -60,7 +60,7 @@ $ go install github.com/kyoh86/gogh/v4/cmd/gogh@latest
 ```console
 $ brew tap kyoh86/tap
 $ brew update
-$ brew install kyoh86/tap/gogh
+$ brew install --cask kyoh86/tap/gogh
 ```
 
 ### Shell completions
@@ -104,6 +104,16 @@ autoload -Uz compinit && compinit
 `gogh` manages repositories in multiple servers that is pairs of an owner and a host name.
 To login in new server or logout, you should use `auth login`.
 
+### Recommended: Add `.wt` to global git ignore
+
+If you plan to use the worktree feature, it's recommended to add `.wt` to your global git ignore to prevent it from being tracked by git:
+
+```console
+$ echo ".wt" >> ~/.gitignore_global
+```
+
+This ensures that the `.wt` directory (used for storing git worktrees) is not accidentally committed to your repositories.
+
 ## Available commands
 
 See [doc/usage/gogh.md](./doc/usage/gogh.md) for detailed command usage.
@@ -118,12 +128,13 @@ See [doc/usage/gogh.md](./doc/usage/gogh.md) for detailed command usage.
 
 ### Manipulate repositories
 
-| Command  | Description                              |
-| --       | --                                       |
-| `clone`  | Clone remote repositories to local       |
-| `create` | Create a new local and remote repository |
-| `delete` | Delete local and remote repository       |
-| `fork`   | Fork a repository                        |
+| Command   | Description                              |
+| --        | --                                       |
+| `clone`   | Clone remote repositories to local       |
+| `create`  | Create a new local and remote repository |
+| `delete`  | Delete local and remote repository       |
+| `fork`    | Fork a repository                        |
+| `worktree` Manage git worktrees                   |
 
 ### Automation
 
@@ -157,38 +168,44 @@ Or see the manual in [doc/usage/gogh.md](./doc/usage/gogh.md).
 
 - `GOGH_CONFIG_PATH`
     - **(DEPRECATED)** The path to the configuration file.
-    - Default: `${XDG_CONFIG_HOME}/gogh/config.yaml`.
+    - Default: `${GOGH_CONFIG_HOME}/config.yaml` if `GOGH_CONFIG_HOME` is set; otherwise the OS config directory plus `/gogh/config.yaml`.
+- `GOGH_CONFIG_HOME`
+    - The directory for configuration files.
+    - Default: the OS config directory plus `/gogh`.
+- `GOGH_CACHE_HOME`
+    - The directory for cache files.
+    - Default: the OS cache directory plus `/gogh`.
 - `GOGH_DEBUG`
     - Enable debug mode
     - Default: `` (empty)
     - Set to any non-empty value to enable debug mode
 - `GOGH_DEFAULT_NAMES_PATH`
     - The path for the default names
-    - Default: `${XDG_CONFIG_HOME}/gogh/default_names.v4.toml`
+    - Default: `${GOGH_CONFIG_HOME}/default_names.v4.toml` if `GOGH_CONFIG_HOME` is set; otherwise the OS config directory plus `/gogh/default_names.v4.toml`.
 - `GOGH_FLAG_PATH`
     - The path for values for each `gogh` flags
-    - Default: `${XDG_CONFIG_HOME}/gogh/flags.v4.toml`
+    - Default: `${GOGH_CONFIG_HOME}/flags.v4.toml` if `GOGH_CONFIG_HOME` is set; otherwise the OS config directory plus `/gogh/flags.v4.toml`.
 - `GOGH_HOOK_CONTENT_PATH`
     - The path to store hook content
-    - Default: `${XDG_CONFIG_HOME}/gogh/hook.v4/`
+    - Default: `${GOGH_CONFIG_HOME}/script.v4/` if `GOGH_CONFIG_HOME` is set; otherwise the OS config directory plus `/gogh/script.v4/`.
 - `GOGH_HOOK_PATH`
     - The path to store hook configuration
-    - Default: `${XDG_CONFIG_HOME}/gogh/hook.v4.toml`
+    - Default: `${GOGH_CONFIG_HOME}/hook.v4.toml` if `GOGH_CONFIG_HOME` is set; otherwise the OS config directory plus `/gogh/hook.v4.toml`.
 - `GOGH_OVERLAY_CONTENT_PATH`
     - The path to store overlay file contents
-    - Default: `${XDG_CONFIG_HOME}/gogh/overlay.v4/`
+    - Default: `${GOGH_CONFIG_HOME}/overlay.v4/` if `GOGH_CONFIG_HOME` is set; otherwise the OS config directory plus `/gogh/overlay.v4/`.
 - `GOGH_OVERLAY_PATH`
     - The path to store overlay configuration
-    - Default: `${XDG_CONFIG_HOME}/gogh/overlay.v4.toml`
+    - Default: `${GOGH_CONFIG_HOME}/overlay.v4.toml` if `GOGH_CONFIG_HOME` is set; otherwise the OS config directory plus `/gogh/overlay.v4.toml`.
 - `GOGH_SCRIPT_PATH`
     - The path to store script configuration
-    - Default: `${XDG_CONFIG_HOME}/gogh/script.v4.toml`
+    - Default: `${GOGH_CONFIG_HOME}/script.v4.toml` if `GOGH_CONFIG_HOME` is set; otherwise the OS config directory plus `/gogh/script.v4.toml`.
 - `GOGH_TOKENS_PATH`
     - The path for the authentication tokens
-    - Default: `${XDG_CACHE_HOME}/gogh/tokens.v4.toml`
+    - Default: `${GOGH_CACHE_HOME}/tokens.v4.toml` if `GOGH_CACHE_HOME` is set; otherwise the OS cache directory plus `/gogh/tokens.v4.toml`.
 - `GOGH_WORKSPACE_PATH`
     - The path for the workspaces
-    - Default: `${XDG_CONFIG_HOME}/gogh/workspace.v4.toml`
+    - Default: `${GOGH_CONFIG_HOME}/workspace.v4.toml` if `GOGH_CONFIG_HOME` is set; otherwise the OS config directory plus `/gogh/workspace.v4.toml`.
 
 ## Configurations
 
@@ -201,6 +218,9 @@ See also: [Directory structures](#directory-structures)
 You can change the roots with `roots add <path>` or `roots remove <path>` and see all of them by
 `roots list`. `gogh` uses the primary one to `create`, `fork` or `clone` to put a local repository
 under it. If you want to change the primary, use `roots set-primary <path>`.
+
+Roots can use `~/...`; `gogh` keeps that form in the configuration and expands it to the current
+user's home directory when accessing repositories.
 
 Default: `${HOME}/Projects`.
 
@@ -225,6 +245,19 @@ ambiguous repository names will be interpolated:
 
 NOTE: default host will be "github.com" if you don't set it.
 
+### Host Path Aliases
+
+You can shorten host directory names with `config host-path-alias set <host> <alias>`.
+
+For example, the following command stores `github.com/kyoh86/gogh` under `gh/kyoh86/gogh`:
+
+```console
+gogh config host-path-alias set github.com gh
+```
+
+Use `config host-path-alias list` to list aliases and `config host-path-alias remove <host>` to remove one.
+Existing repositories under the original host path are still detected.
+
 ### Flags
 
 You can set flags for each command in the configuration file. The flags are used to set the default
@@ -238,8 +271,7 @@ values for each command. You can set the flags in the configuration file like th
     request-timeout = 5
 ```
 
-The configuration file is located at `${XDG_CONFIG_HOME}/gogh/flags.v4.toml` by default, and you can
-change the path with the `GOGH_FLAG_PATH` environment variable.
+The configuration file is located at `flags.v4.toml` under `GOGH_CONFIG_HOME` when set, or under the OS config directory plus `/gogh` by default. You can change the path with the `GOGH_FLAG_PATH` environment variable.
 
 NOTE: If you set the boolean flags to `true` in the configuration file, you can disable them in the command line by
 using `--<flag>=false`. For example, if you set `--private=true` in the configuration file, you can disable it by
@@ -247,7 +279,8 @@ using `--private=false` in the command line.
 
 ## Directory structures
 
-Local repositories are placed under `gogh.roots` with named `*host*/*user*/*repo*.
+Local repositories are placed under `gogh.roots` with named `*host*/*user*/*repo*`.
+If a host path alias is configured, the host path element is replaced with the alias.
 
 ```
 ~/Projects             -- primary root
@@ -518,6 +551,149 @@ Each extra contains:
 When you save an extra from a repository, it:
 1. Extracts all untracked files as overlays
 2. Creates hooks to apply these overlays
+3. Bundles them together as a single extra
+
+## Worktree Feature
+
+### What are Worktrees?
+
+Git worktrees allow you to have multiple working directories for a single repository, each checked out to different branches. This enables you to:
+
+- Work on multiple branches simultaneously without switching branches
+- Avoid recompilation when switching between branches
+- Test different branches in isolation
+- Run long-running tests on one branch while developing on another
+
+### How Gogh Manages Worktrees
+
+Gogh provides a structured approach to managing worktrees:
+
+```console
+# Add a worktree for a feature branch
+$ gogh worktree add github.com/kyoh86/gogh feature/new-ui
+# Creates: ~/Projects/github.com/kyoh86/gogh/.wt/feature/new-ui
+
+# Add a worktree for a branch with slashes
+$ gogh worktree add github.com/kyoh86/gogh feature/auth
+# Creates: ~/Projects/github.com/kyoh86/gogh/.wt/feature/auth
+
+# List all worktrees for a repository
+$ gogh worktree list github.com/kyoh86/gogh
+~/Projects/github.com/kyoh86/gogh (main)
+~/Projects/github.com/kyoh86/gogh/.wt/feature/new-ui (branch: feature/new-ui)
+~/Projects/github.com/kyoh86/gogh/.wt/feature/auth (branch: feature/auth)
+
+# Remove a worktree
+$ gogh worktree remove github.com/kyoh86/gogh feature/new-ui
+```
+
+### Directory Structure
+
+Worktrees are stored under the `.wt` directory in your repository:
+
+```
+~/Projects/github.com/kyoh86/gogh/              # Repository root
+├── .wt/                                   # Worktree directory
+│   ├── main/                                   # Main worktree (optional)
+│   ├── feature-new-ui/                         # Worktree for feature/new-ui
+│   └── feature/                                # Subdirectory for branches with slashes
+│       └── auth/                               # Worktree for feature/auth
+└── [repository files]
+```
+
+### Recommended: Global Git Ignore
+
+To prevent the `.wt` directory from being tracked by git, add it to your global git ignore:
+
+```console
+$ echo ".wt" >> ~/.gitignore_global
+```
+
+### Branch Names with Slashes
+
+When a branch name contains slashes (e.g., `feature/auth`), Gogh creates subdirectories to preserve the branch hierarchy:
+
+- Branch: `feature-x` → Path: `.wt/feature-x/`
+- Branch: `feature/auth` → Path: `.wt/feature/auth/`
+- Branch: `bugfix/crash` → Path: `.wt/bugfix/crash/`
+
+This approach avoids naming conflicts (e.g., `feature-x` vs `feature/x`) and maintains the logical structure of your branches.
+
+### Benefits for AI Agents and Developers
+
+**For AI Agents:**
+- Multiple agents can work on different branches simultaneously
+- Each agent has an isolated working directory
+- No risk of conflicting changes or stashing/unstaking
+
+**For Developers:**
+- Seamlessly switch between branches without losing build state
+- Keep long-running tests on one branch while developing on another
+- Reduce context-switching overhead
+
+### Basic Worktree Commands
+
+```console
+# List worktrees for a repository
+$ gogh worktree list <repo-ref>
+
+# Add a new worktree
+$ gogh worktree add <repo-ref> <branch>
+
+# Remove a worktree
+$ gogh worktree remove <repo-ref> <branch>
+```
+
+### Practical Examples
+
+#### Parallel Feature Development
+
+```console
+# Create worktrees for multiple features
+$ gogh worktree add github.com/kyoh86/gogh feature/new-ui
+$ gogh worktree add github.com/kyoh86/gogh feature/refactor-api
+
+# Work on both features simultaneously
+# Terminal 1:
+cd ~/Projects/github.com/kyoh86/gogh/.wt/feature-new-ui
+# Develop new UI...
+
+# Terminal 2:
+cd ~/Projects/github.com/kyoh86/gogh/.wt/feature-refactor-api
+# Refactor API...
+```
+
+#### Bug Fix While Maintaining Feature Work
+
+```console
+# You're working on a feature
+$ cd ~/Projects/github.com/kyoh86/gogh/.wt/feature-new-ui
+
+# A critical bug is reported; create a worktree for the fix
+$ gogh worktree add github.com/kyoh86/gogh hotfix/crash-bug
+
+# Fix the bug in the hotfix worktree
+$ cd ~/Projects/github.com/kyoh86/gogh/.wt/hotfix-crash-bug
+# Make the fix, commit, and push
+
+# Return to your feature work
+$ cd ~/Projects/github.com/kyoh86/gogh/.wt/feature-new-ui
+```
+
+#### Testing Different Branches
+
+```console
+# Create worktrees for testing different release branches
+$ gogh worktree add github.com/kyoh86/gogh release/v1.0
+$ gogh worktree add github.com/kyoh86/gogh release/v2.0
+
+# Test against different versions without recompiling
+$ cd ~/Projects/github.com/kyoh86/gogh/.wt/release-v1.0
+# Run tests for v1.0...
+
+$ cd ~/Projects/github.com/kyoh86/gogh/.wt/release-v2.0
+# Run tests for v2.0...
+```
 
 ## Contributing
 

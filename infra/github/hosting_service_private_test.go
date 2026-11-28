@@ -5,7 +5,7 @@ import (
 	"time"
 
 	"github.com/google/go-github/v80/github"
-	"github.com/kyoh86/gogh/v4/core/repository"
+	"github.com/kyoh86/gogh/v5/core/repository"
 )
 
 func TestConvertRepository(t *testing.T) {

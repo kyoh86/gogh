@@ -5,8 +5,8 @@ import (
 	"os/exec"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/script/invoke"
-	"github.com/kyoh86/gogh/v4/core/repository"
+	testtarget "github.com/kyoh86/gogh/v5/app/script/invoke"
+	"github.com/kyoh86/gogh/v5/core/repository"
 )
 
 func init() {

@@ -3,18 +3,18 @@ package config
 import (
 	"context"
 	"fmt"
-	"os"
 
-	"github.com/kyoh86/gogh/v4/core/store"
-	"github.com/kyoh86/gogh/v4/core/workspace"
+	"github.com/kyoh86/gogh/v5/core/store"
+	"github.com/kyoh86/gogh/v5/core/workspace"
 )
 
 // WorkspaceStore is a repository for managing workspace configuration.
 type WorkspaceStore struct{}
 
 type tomlWorkspaceStore struct {
-	Roots       []workspace.Root `toml:"roots,omitempty"`
-	PrimaryRoot string           `toml:"primary_root,omitempty"`
+	Roots           []workspace.Root          `toml:"roots,omitempty"`
+	PrimaryRoot     string                    `toml:"primary_root,omitempty"`
+	HostPathAliases workspace.HostPathAliases `toml:"host-path-aliases,omitempty"`
 }
 
 // Load implements store.Store.
@@ -30,6 +30,7 @@ func (w *WorkspaceStore) Load(ctx context.Context, initial func() workspace.Work
 	}
 
 	svc := initial()
+	svc.SetHostPathAliases(v.HostPathAliases)
 	for _, root := range v.Roots {
 		if err := svc.AddRoot(root, root == v.PrimaryRoot); err != nil {
 			return nil, err
@@ -49,8 +50,9 @@ func (w *WorkspaceStore) Save(ctx context.Context, ws workspace.WorkspaceService
 		return err
 	}
 	v := tomlWorkspaceStore{
-		Roots:       ws.GetRoots(),
-		PrimaryRoot: ws.GetPrimaryRoot(),
+		Roots:           ws.GetRoots(),
+		PrimaryRoot:     ws.GetPrimaryRoot(),
+		HostPathAliases: ws.GetHostPathAliases(),
 	}
 
 	if err := saveTOMLFile(source, v); err != nil {
@@ -61,7 +63,7 @@ func (w *WorkspaceStore) Save(ctx context.Context, ws workspace.WorkspaceService
 }
 
 func (*WorkspaceStore) Source() (string, error) {
-	path, err := AppContextPathFunc("GOGH_WORKSPACE_PATH", os.UserConfigDir, "workspace.v4.toml")
+	path, err := AppConfigPathFunc("GOGH_WORKSPACE_PATH", "workspace.v4.toml")
 	if err != nil {
 		return "", fmt.Errorf("search workspace path: %w", err)
 	}

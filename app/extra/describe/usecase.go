@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/kyoh86/gogh/v4/core/extra"
+	"github.com/kyoh86/gogh/v5/core/extra"
 )
 
 // Extra represents the extra type

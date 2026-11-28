@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	testtarget "github.com/kyoh86/gogh/v4/core/hosting"
-	"github.com/kyoh86/gogh/v4/core/repository"
+	testtarget "github.com/kyoh86/gogh/v5/core/hosting"
+	"github.com/kyoh86/gogh/v5/core/repository"
 )
 
 // TestRepositoryFormatFunc tests that the RepositoryFormatFunc correctly implements the RepositoryFormat interface

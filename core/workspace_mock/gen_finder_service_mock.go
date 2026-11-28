@@ -14,8 +14,8 @@ import (
 	iter "iter"
 	reflect "reflect"
 
-	repository "github.com/kyoh86/gogh/v4/core/repository"
-	workspace "github.com/kyoh86/gogh/v4/core/workspace"
+	repository "github.com/kyoh86/gogh/v5/core/repository"
+	workspace "github.com/kyoh86/gogh/v5/core/workspace"
 	gomock "go.uber.org/mock/gomock"
 )
 

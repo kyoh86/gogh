@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	testtarget "github.com/kyoh86/gogh/v4/app/script/run"
+	testtarget "github.com/kyoh86/gogh/v5/app/script/run"
 )
 
 // Test Execute method scenarios without actual Lua execution

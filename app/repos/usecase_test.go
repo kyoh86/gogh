@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	"github.com/kyoh86/gogh/v4/app/repos"
-	"github.com/kyoh86/gogh/v4/core/hosting"
-	"github.com/kyoh86/gogh/v4/core/hosting_mock"
-	"github.com/kyoh86/gogh/v4/core/repository"
+	"github.com/kyoh86/gogh/v5/app/repos"
+	"github.com/kyoh86/gogh/v5/core/hosting"
+	"github.com/kyoh86/gogh/v5/core/hosting_mock"
+	"github.com/kyoh86/gogh/v5/core/repository"
 	"go.uber.org/mock/gomock"
 )
 

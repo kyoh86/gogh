@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kyoh86/gogh/v4/core/extra"
-	"github.com/kyoh86/gogh/v4/core/repository"
+	"github.com/kyoh86/gogh/v5/core/extra"
+	"github.com/kyoh86/gogh/v5/core/repository"
 )
 
 // Usecase represents the extra remove use case

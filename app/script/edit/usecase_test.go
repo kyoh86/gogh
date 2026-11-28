@@ -9,9 +9,9 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	testtarget "github.com/kyoh86/gogh/v4/app/script/edit"
-	"github.com/kyoh86/gogh/v4/core/script"
-	"github.com/kyoh86/gogh/v4/core/script_mock"
+	testtarget "github.com/kyoh86/gogh/v5/app/script/edit"
+	"github.com/kyoh86/gogh/v5/core/script"
+	"github.com/kyoh86/gogh/v5/core/script_mock"
 	"go.uber.org/mock/gomock"
 )
 

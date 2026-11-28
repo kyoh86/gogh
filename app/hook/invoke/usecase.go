@@ -4,13 +4,13 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kyoh86/gogh/v4/app/overlay/apply"
-	scriptinvoke "github.com/kyoh86/gogh/v4/app/script/invoke"
-	"github.com/kyoh86/gogh/v4/core/hook"
-	"github.com/kyoh86/gogh/v4/core/overlay"
-	"github.com/kyoh86/gogh/v4/core/repository"
-	"github.com/kyoh86/gogh/v4/core/script"
-	"github.com/kyoh86/gogh/v4/core/workspace"
+	"github.com/kyoh86/gogh/v5/app/overlay/apply"
+	scriptinvoke "github.com/kyoh86/gogh/v5/app/script/invoke"
+	"github.com/kyoh86/gogh/v5/core/hook"
+	"github.com/kyoh86/gogh/v5/core/overlay"
+	"github.com/kyoh86/gogh/v5/core/repository"
+	"github.com/kyoh86/gogh/v5/core/script"
+	"github.com/kyoh86/gogh/v5/core/workspace"
 )
 
 // Event defines the trigger of the hook, such as post-clone, post-fork, or post-create
